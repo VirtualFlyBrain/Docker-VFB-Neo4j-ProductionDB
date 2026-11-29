@@ -35,6 +35,6 @@ fi
 touch /logs/query.log 2>/dev/null || true
 tail -F /logs/query.log 2>/dev/null >/proc/1/fd/1 &       # slow-query log -> container stdout (Loki)
 rm -f /var/lib/neo4j/run/pdb-ready
-/opt/VFB/post_start.sh >/proc/1/fd/1 2>&1 &                # warm-up + GDS projections + ready marker
+/opt/VFB/post_start.sh >/proc/1/fd/1 2>&1 &                # warm-up + ready marker
 
 exec /startup/docker-entrypoint.sh neo4j

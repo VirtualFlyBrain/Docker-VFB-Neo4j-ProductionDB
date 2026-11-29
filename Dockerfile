@@ -7,8 +7,8 @@
 #     except the database itself (the 4.2 image fetched APOC from GitHub on every start).
 #   * Query-plan cache ON (the base image set dbms.query_cache_size=0, so every query was re-planned).
 #   * Correct memory setting names (the old NEO4J_dbms_memory_heap_maxSize was silently ignored).
-#   * Startup: streamed download+extract, hard failure if the restore fails, page-cache warm-up, then the
-#     Circuit Browser GDS projections, then a ready marker (/var/lib/neo4j/run/pdb-ready) for probes.
+#   * Startup: streamed download+extract, hard failure if the restore fails, page-cache warm-up, then a
+#     ready marker (/var/lib/neo4j/run/pdb-ready) for probes.
 FROM neo4j:4.4.48-enterprise
 
 ARG APOC_VERSION=4.4.0.40
@@ -54,7 +54,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certifi
  && unzip -q /tmp/gds.zip -d /var/lib/neo4j/plugins/ && rm /tmp/gds.zip \
  && ls -la /var/lib/neo4j/plugins/
 
-COPY loadDB.sh post_start.sh gds_projections.sh /opt/VFB/
+COPY loadDB.sh post_start.sh /opt/VFB/
 RUN chmod +x /opt/VFB/*.sh && mkdir -p /opt/VFB/backup && chmod 777 /opt/VFB/backup
 
 ENTRYPOINT ["/opt/VFB/loadDB.sh"]
